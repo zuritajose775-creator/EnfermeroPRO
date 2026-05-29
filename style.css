@@ -1,10 +1,11 @@
-/* Variables de color - Paleta clínica moderna */
+/* Variables de color - Paleta clínica profunda */
 :root {
-    --primary-color: #000000; /* Azul médico */
-    --secondary-color: #487CAB;
-    --text-color: #000000;
+    --primary-color: #0284c7; /* Azul médico vibrante */
+    --secondary-color: #0f172a; /* Azul marino casi negro, muy elegante */
+    --text-color: #334155;
+    --text-light: #64748b;
     --bg-color: #ffffff;
-    --bg-light: #f8fafc;
+    --bg-light: #f0f9ff; /* Azul clínico muy pálido y limpio */
     --border-color: #e2e8f0;
 }
 
@@ -67,22 +68,39 @@ body {
     color: var(--primary-color);
 }
 
-/* Sección Hero */
+/* Sección Hero ajustada a la izquierda con colores originales */
 .hero {
-    height: 60vh;
+    height: 70vh;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, var(--bg-light) 0%, #e0f2fe 100%);
-    text-align: center;
-    padding: 0 2rem;
-    margin-top: 60px; /* Compensa la barra fija */
+    align-items: flex-start; 
+    justify-content: flex-start; 
+    text-align: left; 
+    padding: 35px 0 0 2rem; 
+    margin-top: 60px;
+    /* Se cambió el filtro azul por un degradado negro muy sutil que va del 60% al 10% de opacidad */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.1)), url('fondo-principal.jpg') center/cover no-repeat fixed;
+    color: white;
+    overflow: hidden;
+}
+
+/* Le quitamos el límite de ancho para que se expanda libremente */
+.hero-content {
+    max-width: 100%; 
 }
 
 .hero h1 {
-    font-size: 2.5rem;
-    color: var(--secondary-color);
+    font-size: 3.5rem;
+    color: #ffffff;
     margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    white-space: nowrap; /* ORDEN ESTRICTA: Prohíbe que el texto salte a la siguiente línea */
+}
+
+.hero p {
+    color: #e0f2fe;
+    font-size: 1.3rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    white-space: nowrap; /* Prohíbe el salto de línea en el párrafo */
 }
 
 /* Secciones generales */
@@ -195,4 +213,140 @@ footer {
     .hero h1 {
         font-size: 2rem;
     }
+}
+/* Estilos para que las tarjetas funcionen como botones */
+.card-link {
+    text-decoration: none; 
+    color: inherit; 
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.card-link:hover {
+    transform: translateY(-5px); 
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+/* --- DISEÑO ESPECÍFICO PARA ANATOMÍA (ESTILO KENHUB) --- */
+
+/* Banner imponente */
+.hero-anatomy {
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Fondo azul oscuro elegante con un gradiente */
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: white;
+    margin-top: 60px;
+    padding: 0 2rem;
+    box-shadow: inset 0 -5px 15px rgba(0,0,0,0.2);
+}
+
+.hero-anatomy h1 {
+    font-size: 3rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.hero-anatomy p {
+    font-size: 1.2rem;
+    color: #cbd5e1;
+}
+
+/* Cuadrícula estilo Kenhub */
+.kenhub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* Tarjeta individual */
+.kenhub-card {
+    background: var(--bg-color);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border-color);
+}
+
+.kenhub-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* Espacio para la imagen en la tarjeta */
+.kenhub-image {
+    width: 100%;
+    height: 220px; /* Aumentamos la altura para siluetas humanas */
+    background-color: #ffffff; 
+    object-fit: cover; /* Vuelve a llenar el cuadro sin dejar espacios blancos */
+    object-position: center 10%; /* EL TRUCO MAGICO: Enfoca la parte superior/media */
+    border-bottom: 3px solid var(--primary-color);
+}
+
+/* Contenido de texto en la tarjeta */
+.kenhub-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+
+.kenhub-content h3 {
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+}
+
+.kenhub-content p {
+    font-size: 0.95rem;
+    color: var(--text-color);
+    line-height: 1.5;
+}
+/* --- BLOQUES DE COLOR (COLOR BLOCKING) --- */
+
+/* Hace que la sección de contacto tenga el fondo azul marino */
+#contacto {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+#contacto h2 {
+    color: #ffffff;
+}
+
+#contacto p {
+    color: #cbd5e1;
+}
+
+/* Rediseño ligero para los inputs del formulario en fondo oscuro */
+.contact-form input,
+.contact-form textarea {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #94a3b8;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--primary-color);
 }
